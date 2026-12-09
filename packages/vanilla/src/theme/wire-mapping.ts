@@ -38,6 +38,13 @@ const WIRE_MAPPING: Record<ThemableVariable, MappingRow> = {
     value: coverGeniusDefaults['--cge-color-typography-link'].light,
     notes: 'Also --cge-link-common-content-color-default (same #0057ff); semantic preferred.',
   },
+  linkHoverColor: {
+    source: null,
+    outcome: 'fan-out',
+    value: '',
+    notes:
+      "Follows linkColor until overridden, so an unthemed panel keeps today's link colour on hover and setting linkColor alone moves the hover too. Rejected --cge-color-typography-link-hover: its darker blue would change existing panels.",
+  },
   fontSizeBase: {
     source: null,
     outcome: 'sdk-originated',

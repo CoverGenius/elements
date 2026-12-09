@@ -3,3 +3,7 @@
   font-size: var(--cge-terms-link-font-size);
   text-decoration: var(--cge-link-decoration);
 }
+.cge-terms-link:hover,
+.cge-terms-link:focus-visible {
+  color: var(--cge-link-hover-color);
+}

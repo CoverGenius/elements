@@ -4,6 +4,7 @@ const THEMABLE_VARIABLES = {
   accentColor: '--cge-accent-color',
   errorColor: '--cge-error-color',
   linkColor: '--cge-link-color',
+  linkHoverColor: '--cge-link-hover-color',
   fontSizeBase: '--cge-font-size-base',
   panelBackgroundColor: '--cge-panel-background-color',
   panelBorderColor: '--cge-panel-border-color',
@@ -106,6 +107,7 @@ const SEMANTIC_FAN_OUT = {
   optOutBorderColor: 'inputBodyBorderColor',
   optOutBorderRadius: 'inputBodyBorderRadius',
   credibilityTextColor: 'primaryTextColor',
+  linkHoverColor: 'linkColor',
 } as const satisfies Partial<Record<ThemableVariable, ThemableVariable>>;
 
 type SemanticFanOutVariable = keyof typeof SEMANTIC_FAN_OUT;

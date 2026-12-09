@@ -35,6 +35,12 @@ describe('buildTermsLink', () => {
     expect(COMPONENT_STYLES).toContain('--cge-terms-link-font-size');
   });
 
+  it('styles hover and focus-visible with the link hover colour, falling back to the link colour', () => {
+    expect(COMPONENT_STYLES).toMatch(
+      /\.cge-terms-link:hover,\s*\.cge-terms-link:focus-visible\s*\{\s*color: var\(--cge-link-hover-color, var\(--cge-link-color, #0057ff\)\)/,
+    );
+  });
+
   it('composes the link from parts without parsing HTML', () => {
     const el = buildTermsLink({ href: 'https://example.com/<script>', label: '<b>Bold</b>' });
 

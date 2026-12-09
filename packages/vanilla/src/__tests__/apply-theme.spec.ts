@@ -21,6 +21,14 @@ describe('applyTheme: precedence', () => {
     expect(read(el, THEMABLE_VARIABLES.accentColor)).toBe('#008800');
   });
 
+  it('sets linkHoverColor from partner and lets overrides win', () => {
+    const el = host();
+
+    applyTheme({ partner: { linkHoverColor: '#112233' }, overrides: { linkHoverColor: '#445566' } }, el, 'light');
+
+    expect(read(el, THEMABLE_VARIABLES.linkHoverColor)).toBe('#445566');
+  });
+
   it('overrides win over partner for the same variable', () => {
     const el = host();
 

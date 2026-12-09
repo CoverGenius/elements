@@ -21,7 +21,9 @@
       "esbuild"
     ],
     "overrides": {
-      "@rushstack/ts-command-line>argparse": "^2.0.1"
+      "@rushstack/ts-command-line>argparse": "^2.0.1",
+      "cross-spawn": "^7.1.2",
+      "ws": "^8.23.1"
     }
   }
 }

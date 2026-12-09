@@ -2,6 +2,12 @@
 
 All notable changes to `@covergenius/elements` are documented here.
 
+## [0.3.1] - 2026-12-09
+
+- added: `linkHoverColor` theme variable (`--cge-link-hover-color`), settable in `theme.partner` and `theme.overrides`
+- added: a hover and keyboard-focus colour on every text link the SDK renders (terms, option and disclaimer links); the link decoration is unchanged
+- changed: with no value set, the hover colour follows `linkColor`, so existing panels look the same and setting `linkColor` alone also moves the hover
+
 ## [0.3.0] - 2026-11-04
 
 - changed: the `environment` option of `registerElements()` accepts `production`, `uat` and `develop`, matching the Offers API environment names; `production` stays the default

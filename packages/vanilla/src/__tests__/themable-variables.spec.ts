@@ -67,6 +67,7 @@ describe('SEMANTIC_FAN_OUT', () => {
     expect(Object.keys(SEMANTIC_FAN_OUT).sort()).toEqual(
       [
         'credibilityTextColor',
+        'linkHoverColor',
         'optInBorderColor',
         'optInBorderRadius',
         'optInBorderWidth',
