@@ -15,7 +15,7 @@
   -webkit-appearance: none;
   width: 20px;
   height: 20px;
-  border: 2px solid var(--cge-selection-border-color);
+  border: var(--cge-selection-border-width) solid var(--cge-selection-border-color);
   border-radius: 50%;
   background: #fff;
   cursor: pointer;
@@ -25,7 +25,7 @@
 .cge-selection-control input[type='radio']:checked,
 .cge-input-option-control input[type='radio']:checked {
   border-color: var(--cge-selection-accent-color);
-  background: radial-gradient(circle, var(--cge-selection-accent-color) 44%, #fff 56%);
+  background: radial-gradient(circle, var(--cge-selection-accent-color) 38%, #fff 48%);
 }
 .cge-selection-control input[type='radio']:focus-visible,
 .cge-selection-control input[type='checkbox']:focus-visible {
@@ -40,7 +40,7 @@
   box-sizing: border-box;
   width: 20px;
   height: 20px;
-  border: 2px solid var(--cge-selection-border-color);
+  border: var(--cge-selection-border-width) solid var(--cge-selection-border-color);
   border-radius: 3px;
   background: #fff;
   cursor: pointer;

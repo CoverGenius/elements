@@ -9,6 +9,8 @@ import { boundText } from './bound-content';
 
 const pickString = (v: unknown): string | undefined => (typeof v === 'string' && v.length > 0 ? v : undefined);
 
+const TERMS_CTA = 'terms_cta';
+
 const getExtra = (offerContent: OfferLevelContent, key: string): string | undefined =>
   pickString(offerContent.extras?.[key]);
 
@@ -103,22 +105,33 @@ export function resolveTermsLink(
   offerContent: OfferLevelContent,
   ctx: SdkContext,
   tokens?: TokenInputs,
+  labelField = TERMS_CTA,
 ): Extract<BoundContent, { kind: 'link' }> | undefined {
   const href = quote.details?.pds_url;
 
   if (typeof href !== 'string' || !href.length) return;
 
-  const productLabel = content ? pickString(content.terms_cta) : undefined;
+  const labelFields = labelField === TERMS_CTA ? [TERMS_CTA] : [labelField, TERMS_CTA];
 
-  if (content && productLabel) {
-    return {
-      kind: 'link',
-      href,
-      label: resolveTextTokens(productLabel, { kind: 'product', content }, ctx, tokens),
-    };
+  for (const field of labelFields) {
+    const productLabel = content ? pickString(content[field]) : undefined;
+
+    if (content && productLabel) {
+      return {
+        kind: 'link',
+        href,
+        label: resolveTextTokens(productLabel, { kind: 'product', content }, ctx, tokens),
+      };
+    }
+
+    const extraLabel = getExtra(offerContent, field);
+
+    if (extraLabel) {
+      return { kind: 'link', href, label: resolveTextTokens(extraLabel, offerScope(offerContent), ctx, tokens) };
+    }
   }
 
-  const label = getExtra(offerContent, 'terms_cta') ?? 'View terms';
+  const label = 'View terms';
 
   return { kind: 'link', href, label: resolveTextTokens(label, offerScope(offerContent), ctx, tokens) };
 }

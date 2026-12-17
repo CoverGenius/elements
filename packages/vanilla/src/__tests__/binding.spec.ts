@@ -240,6 +240,63 @@ describe('bindSection', () => {
       expect(bound.terms_link).toEqual({ kind: 'link', href: 'https://cg.example/pds.pdf', label: 'Read terms' });
     });
 
+    it('labels the footer terms link from disclaimer_terms_cta, product before extras', () => {
+      const footer = node({ disclaimer: { type: 'text', terms_link: { type: 'default' } } });
+
+      const productLevel = offer({
+        products: [quote('q1', undefined, 'https://cg.example/pds.pdf')],
+        content: {
+          disclaimer: 'Small print',
+          extras: { disclaimer_terms_cta: 'Extras footer terms' },
+          products: [{ id: 'q1', terms_cta: 'Generic terms', disclaimer_terms_cta: 'Footer terms' }],
+        },
+      });
+
+      expect(bindSection('footer', footer, productLevel, ctx()).terms_link).toEqual({
+        kind: 'link',
+        href: 'https://cg.example/pds.pdf',
+        label: 'Footer terms',
+      });
+
+      const offerLevel = offer({
+        products: [quote('q1', undefined, 'https://cg.example/pds.pdf')],
+        content: {
+          disclaimer: 'Small print',
+          extras: { disclaimer_terms_cta: 'Extras footer terms' },
+          products: [{ id: 'q1', terms_cta: 'Generic terms' }],
+        },
+      });
+
+      expect(bindSection('footer', footer, offerLevel, ctx()).terms_link).toMatchObject({
+        label: 'Extras footer terms',
+      });
+    });
+
+    it('falls back to terms_cta in the footer when disclaimer_terms_cta is absent', () => {
+      const footer = node({ disclaimer: { type: 'text', terms_link: { type: 'default' } } });
+
+      const o = offer({
+        products: [quote('q1', undefined, 'https://cg.example/pds.pdf')],
+        content: { disclaimer: 'Small print', products: [{ id: 'q1', terms_cta: 'Generic terms' }] },
+      });
+
+      expect(bindSection('footer', footer, o, ctx()).terms_link).toMatchObject({ label: 'Generic terms' });
+    });
+
+    it('keeps disclaimer_terms_cta out of the other sections terms links', () => {
+      const topBody = node({ subheading: { type: 'default', terms_link: { type: 'default' } } });
+
+      const o = offer({
+        products: [quote('q1', undefined, 'https://cg.example/pds.pdf')],
+        content: {
+          sub_heading: 'Sub',
+          products: [{ id: 'q1', terms_cta: 'Generic terms', disclaimer_terms_cta: 'Footer terms' }],
+        },
+      });
+
+      expect(bindSection('top_body', topBody, o, ctx()).terms_link).toMatchObject({ label: 'Generic terms' });
+    });
+
     it('resolves the legacy default disclaimer type as HTML', () => {
       const footer = node({ disclaimer: { type: 'default' } });
       const o = offer({ content: { disclaimer_html: '<p>Small print</p>' } });

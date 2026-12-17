@@ -28,7 +28,9 @@ describe('required state styles', () => {
 
     expect(checkbox).toContain('appearance: none');
     expect(checkbox).toContain('width: 20px');
-    expect(checkbox).toContain('border: 2px solid var(--cge-selection-border-color, ');
+    expect(checkbox).toContain(
+      'border: var(--cge-selection-border-width, 2px) solid var(--cge-selection-border-color, ',
+    );
     expect(COMPONENT_STYLES).toContain(".cge-input-option-control input[type='checkbox']:checked::after");
     expect(checkbox).not.toMatch(/url\(|data:/);
   });

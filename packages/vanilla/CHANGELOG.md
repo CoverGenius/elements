@@ -2,6 +2,12 @@
 
 All notable changes to `@covergenius/elements` are documented here.
 
+## [1.0.0] - 2026-12-17
+
+- added: `disclaimer_terms_cta` content field (product level, then `extras`) that labels the footer disclaimer terms link; it falls back to `terms_cta` and then `View terms`, so existing payloads render the same and the top body and input body links are unchanged
+- changed: `selectionBorderWidth` now sets the border width of the option radio and checkbox, which had a fixed 2px so the variable had no visible effect; the default stays 2px, so unthemed panels look the same
+- changed: the checked radio dot is slightly smaller, drawn at 38% with a 48% edge instead of 44% and 56%
+
 ## [0.3.1] - 2026-12-09
 
 - added: `linkHoverColor` theme variable (`--cge-link-hover-color`), settable in `theme.partner` and `theme.overrides`

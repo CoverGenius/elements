@@ -4,7 +4,7 @@ The CG Elements core engine. Registers the `<cg-elements>` custom element, rende
 
 ## Install
 
-Not on npm yet. During alpha, each version is a release on GitHub. Pick a version on the [releases page](https://github.com/CoverGenius/elements/releases) and install its tarball (replace `X.Y.Z` in the tag and the file name):
+Not on npm yet. Each version is a release on GitHub. Pick a version on the [releases page](https://github.com/CoverGenius/elements/releases) and install its tarball (replace `X.Y.Z` in the tag and the file name):
 
 ```bash
 npm install https://github.com/CoverGenius/elements/releases/download/vanilla-vX.Y.Z/covergenius-elements-X.Y.Z.tgz
@@ -108,4 +108,4 @@ import '@covergenius/elements/loader.css';
 
 ## Status
 
-Alpha. The API can change between versions. The package is not on npm. Each version is a release on GitHub.
+Stable from v1.0.0. The package follows semantic versioning. It is not on npm yet. Each version is a release on GitHub.

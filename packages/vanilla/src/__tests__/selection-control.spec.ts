@@ -66,6 +66,23 @@ describe('buildSelectionControl', () => {
     expect(COMPONENT_STYLES).toContain('--cge-selection-border-width');
   });
 
+  it('sizes the radio and checkbox ring from selectionBorderWidth, defaulting to 2px', () => {
+    const styles = COMPONENT_STYLES.replace(/\s+/g, ' ');
+
+    expect(styles).toMatch(
+      /\.cge-input-option-control input\[type='radio'\] \{[^}]*border: var\(--cge-selection-border-width, 2px\) solid/,
+    );
+    expect(styles).toMatch(
+      /\.cge-input-option-control input\[type='checkbox'\] \{[^}]*border: var\(--cge-selection-border-width, 2px\) solid/,
+    );
+  });
+
+  it('paints the checked radio dot at 38% with a 48% edge', () => {
+    expect(COMPONENT_STYLES.replace(/\s+/g, ' ')).toMatch(
+      /input\[type='radio'\]:checked \{[^}]*radial-gradient\(circle, var\(--cge-selection-accent-color, [^;]* 38%, #fff 48%\)/,
+    );
+  });
+
   it('handles a single product id', () => {
     const el = buildSelectionControl({
       ...base,

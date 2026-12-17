@@ -51,6 +51,8 @@ const EXTRAS_OPT_IN_INFO_PANEL_MESSAGE = 'opt_in_info_panel_message';
 
 const EXTRAS_OPT_OUT_DESCRIPTION = 'opt_out_description';
 
+const EXTRAS_DISCLAIMER_TERMS_CTA = 'disclaimer_terms_cta';
+
 const EXTRAS_BENEFITS_LINK = 'benefits_link_label';
 
 const EXTRAS_CREDIBILITY_BADGE = 'credibility_badge';
@@ -92,6 +94,9 @@ const SECTION_FIELD_OVERRIDE: Partial<Record<string, Record<string, NodeRoute>>>
     description: { field: 'description', scope: 'product', via: 'content' },
     badge: { field: PRODUCT_CREDIBILITY_BADGE, scope: 'product', via: 'content' },
     info_panel: { field: EXTRAS_OPT_IN_INFO_PANEL_MESSAGE, scope: 'offer', via: 'extras' },
+  },
+  footer: {
+    terms_link: { field: EXTRAS_DISCLAIMER_TERMS_CTA, scope: 'product', via: 'terms_link' },
   },
   opt_out: {
     heading: { field: 'negative_cta', scope: 'offer', via: 'content' },

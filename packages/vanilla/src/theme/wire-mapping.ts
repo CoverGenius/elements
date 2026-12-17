@@ -198,10 +198,10 @@ const WIRE_MAPPING: Record<ThemableVariable, MappingRow> = {
     value: sdkOriginatedDefaults.selectionBorderColor ?? '#C5CAD1',
   },
   selectionBorderWidth: {
-    source: '--cge-status-common-container-border-width-lg',
-    outcome: 'component',
-    value: coverGeniusDefaults['--cge-status-common-container-border-width-lg'].light,
-    notes: 'Status container border-width (0.0625rem). Selection and status are structurally similar card states.',
+    source: null,
+    outcome: 'sdk-originated',
+    value: sdkOriginatedDefaults.selectionBorderWidth ?? '2px',
+    notes: 'The radio and checkbox ring width; 2px keeps the rendering from before the variable was wired.',
   },
   badgeBackgroundColor: {
     source: null,

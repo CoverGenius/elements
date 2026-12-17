@@ -23,6 +23,7 @@
     "overrides": {
       "@rushstack/ts-command-line>argparse": "^2.0.1",
       "cross-spawn": "^7.1.2",
+      "vite": "~8.3.7",
       "ws": "^8.23.1"
     }
   }

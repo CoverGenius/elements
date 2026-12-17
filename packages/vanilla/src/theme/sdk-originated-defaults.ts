@@ -54,6 +54,7 @@ const sdkOriginatedDefaults: Partial<Record<ThemableVariable, string>> = {
   bottomInfoPanelBackgroundColor: '#EDF0F3',
   bottomInfoPanelTextColor: '#001833',
   selectionBorderColor: '#C5CAD1',
+  selectionBorderWidth: '2px',
   panelBorderColor: '#C5CAD1',
   panelBorderWidth: '0',
   panelBorderRadius: '0',

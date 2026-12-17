@@ -58,6 +58,7 @@ export interface ContentExtras {
   ipid_url?: string;
   ipid_label?: string;
   terms_cta?: string;
+  disclaimer_terms_cta?: string;
   positive_cta_selected?: string;
   negative_cta_selected?: string;
   [key: string]: string | undefined;
@@ -92,6 +93,7 @@ export interface ProductContent {
   disclaimer_html?: string;
   terms_cta?: string;
   terms_cta_html?: string;
+  disclaimer_terms_cta?: string;
   credibility_badge?: string;
   [key: string]: unknown;
 }

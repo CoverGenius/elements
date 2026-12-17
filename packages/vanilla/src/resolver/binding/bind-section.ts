@@ -276,7 +276,7 @@ function resolveChild(
       const representative = getRepresentative();
 
       return representative
-        ? resolveTermsLink(representative.quote, representative.content, offerContent, ctx, tokens)
+        ? resolveTermsLink(representative.quote, representative.content, offerContent, ctx, tokens, route.field)
         : undefined;
     }
 

@@ -2,11 +2,9 @@
 
 CG Elements is a framework-agnostic SDK from Cover Genius. It renders insurance offers on partner pages as a `<cg-elements>` custom element. It works in any web app that supports `<script type="module">` and custom elements, and in mobile WebViews.
 
-> **Alpha.** This SDK is in alpha and the API can change between versions. It is not on npm. Each version is published as a release on GitHub.
-
 ## Install
 
-During alpha you install a release tarball from GitHub. Each release is tagged `vanilla-vX.Y.Z` and holds the tarball `covergenius-elements-X.Y.Z.tgz` and a `SHA256SUMS` file.
+The SDK is not on npm yet. You install a release tarball from GitHub. Each release is tagged `vanilla-vX.Y.Z` and holds the tarball `covergenius-elements-X.Y.Z.tgz` and a `SHA256SUMS` file.
 
 1. Pick a version on the [releases page](https://github.com/CoverGenius/elements/releases).
 2. Install it with the release URL. Replace `X.Y.Z` in both the tag and the file name.
@@ -22,7 +20,7 @@ pnpm add https://github.com/CoverGenius/elements/releases/download/vanilla-vX.Y.
 yarn add https://github.com/CoverGenius/elements/releases/download/vanilla-vX.Y.Z/covergenius-elements-X.Y.Z.tgz
 ```
 
-The release URL pins the exact version. Do not change it to a range during alpha.
+The release URL pins the exact version. Do not change it to a range.
 
 To verify the download before you install, fetch both files and check the hash:
 
